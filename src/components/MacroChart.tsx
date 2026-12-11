@@ -8,13 +8,15 @@ interface MacroChartProps {
 
 const MacroChart: React.FC<MacroChartProps> = ({ nutrition }) => {
   const data: ChartData[] = [
-    { name: 'Protein', value: nutrition.protein, fill: '#10B981' }, // Emerald-500
-    { name: 'Carbs', value: nutrition.carbs, fill: '#F59E0B' },   // Amber-500
-    { name: 'Fats', value: nutrition.fats, fill: '#EF4444' },     // Red-500
+    { name: 'Protein', value: nutrition.protein, fill: '#10B981' }, 
+    { name: 'Carbs', value: nutrition.carbs, fill: '#F59E0B' },   
+    { name: 'Fats', value: nutrition.fats, fill: '#EF4444' },     
   ];
 
   return (
-    <div className="h-64 w-full flex flex-col items-center justify-center">
+    // FIX ADDED HERE: style={{ minHeight: '256px' }} 
+    // This forces the box to have size immediately, preventing the crash.
+    <div className="h-64 w-full flex flex-col items-center justify-center" style={{ minHeight: '256px' }}>
       <ResponsiveContainer width="100%" height="100%">
         <PieChart>
           <Pie
